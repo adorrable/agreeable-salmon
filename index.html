@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ankara Store - Premium African-Inspired Cakes</title>
+  <style>
+    :root{
+      --bg: #f7f4f0;
+      --card: #ffffff;
+      --text: #1f2a37;
+      --muted: #6b6f76;
+      --oak: #6b4f2a;
+      --gold: #c1a063;
+      --african: #e07a3f; /* warm terracotta */
+      --green: #2f8b67;
+      --shadow: 0 8px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;height:100%}
+    body{font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color:var(--text); background:var(--bg); line-height:1.6;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    /* Ankara-inspired subtle texture as a background pattern */
+    .texture {
+      background-image: repeating-linear-gradient(135deg, rgba(192,157,107,.15) 0 4px, rgba(0,0,0,0) 4px 8px);
+    }
+    /* Global layout */
+    header{position:sticky; top:0; z-index:1000; background:#fff; border-bottom:1px solid #eee;}
+    nav{max-width:1200px;margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:16px 20px;}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+    .brand .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg, var(--african) 0%, #ffd29a 100%); display:inline-block}
+    .nav-links{display:flex; gap:22px;}
+    .nav-links a{font-size:14px; color:#334; padding:8px 0; position:relative}
+    .nav-links a::after{content:''; position:absolute; left:0; bottom:0; height:2px; width:0; background:var(--african); transition:width .2s}
+    .nav-links a:hover::after{width:100%}
+    .mobile-menu{display:none}
+
+    /* Hero */
+    .hero{ position:relative; overflow:hidden; }
+    .hero-inner{ max-width:1200px; margin:0 auto; display:grid; grid-template-columns:1.1fr 0.9fr; align-items:center; gap:2rem; padding:60px 20px 40px; }
+    .hero-copy h1{ font-size: clamp(2rem, 4vw + 1rem, 3.5rem); margin:0 0 12px; line-height:1.04; color:#1a1a1a; }
+    .hero-copy p{ font-size: clamp(1rem, 0.8vw + 0.8rem, 1.15rem); color:var(--muted); max-width:70ch }
+    .cta{ display:inline-flex; gap:12px; align-items:center; padding:12px 18px; border-radius:999px; border:1px solid #e3e3e3; background:#fff; box-shadow:0 4px 14px rgba(0,0,0,.05); font-weight:600; cursor:pointer}
+    .cta.primary{ background: var(--african); color:white; border: none; }
+    .hero-image{ border-radius:20px; overflow:hidden; box-shadow: var(--shadow); }
+    .hero-image img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .badge{ display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:#fff; border:1px solid #eee; font-size:12px; color:#555; margin-top:8px; }
+
+    /* Sections */
+    section{ padding:72px 20px; }
+    .section-title{ text-align:center; font-size:28px; margin-bottom:16px; letter-spacing:.2px; }
+    .section-sub{ text-align:center; color:var(--muted); max-width:860px; margin:0 auto 40px; }
+
+    /* Storefront visual showcase */
+    .store-visual{ display:grid; grid-template-columns:1fr; gap:20px; align-items:stretch; }
+    .store-visual .panel{ border-radius:16px; overflow:hidden; background:#fff; border:1px solid #eee; box-shadow:var(--shadow); }
+
+    /* Gallery */
+    .gallery{ display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:20px; }
+    .card{ background:#fff; border-radius:14px; overflow:hidden; border:1px solid #eee; display:flex; flex-direction:column; }
+    .card img{ width:100%; height:180px; object-fit:cover; }
+    .card-body{ padding:12px 14px; display:flex; flex-direction:column; gap:8px; }
+    .cat{ font-weight:700; font-size:14px; color:#333; }
+    .chip{ display:inline-block; padding:6px 10px; border-radius:999px; background:#f3f3f3; font-size:12px; color:#555; }
+    .order-row{ display:flex; gap:8px; align-items:center; margin-top:auto; }
+    .order-row .ghost{ border:1px solid #ddd; padding:8px 12px; border-radius:6px; color:#555; font-weight:600; background:#fff; cursor:pointer }
+    .order-row a{ text-decoration:none; }
+
+    /* Reviews */
+    .reviews{ display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:20px; }
+    .review{ display:flex; gap:14px; align-items:flex-start; padding:14px; border-radius:12px; background:#fff; border:1px solid #eee; }
+    .avatar{ width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:700; font-size:18px; }
+    .r-content{ display:flex; flex-direction:column; }
+    .r-name{ font-weight:700; font-size:14px; margin-bottom:4px; }
+    .stars{ color:#f5a623; font-size:14px; }
+    .feedback{ color:var(--muted); font-size:14px; }
+
+    /* FAQ */
+    .faq{ max-width:1000px; margin:0 auto; }
+    details{ border:1px solid #eee; padding:14px; border-radius:10px; margin-bottom:10px; background:#fff; }
+    summary{ font-weight:700; cursor:pointer; }
+    details[open]{ border-color:#ddd; box-shadow:0 4px 14px rgba(0,0,0,.04); }
+
+    /* Footer */
+    footer{ background:#fff; border-top:1px solid #eee; margin-top:40px; padding:28px 20px; }
+    .footer-inner{ max-width:1200px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .footer-copy{ color:var(--muted); font-size:13px; }
+    .footer-links{ display:flex; gap:16px; }
+
+    /* Floating WhatsApp button (Africa default) */
+    .whatsapp-float{ position:fixed; bottom:20px; right:20px; z-index:999; display:flex; align-items:center; gap:8px; padding:12px 14px; border-radius:999px; background:#25D366; color:white; font-weight:700; box-shadow:0 8px 18px rgba(0,0,0,.15); }
+    .whatsapp-float svg{ width:20px; height:20px; }
+
+    /* Responsive tweaks */
+    @media (max-width: 1024px){
+      .hero-inner{ grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 800px){
+      .nav-links{ display:none; }
+      .mobile-menu{ display:block; }
+      .hero{ padding:0 0 20px; }
+      .hero-inner{ grid-template-columns:1fr; padding:40px 20px; }
+      .store-visual{ grid-template-columns:1fr; }
+      .reviews{ grid-template-columns:1fr; }
+      .gallery{ grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating WhatsApp Button (Africa default) -->
+  <a class="whatsapp-float" href="https://wa.me/15551234567?text=Hello%20Ankara%20Store%2C%20I%27d%20like%20to%20inquire%20about%20custom%20cake%20options" target="_blank" aria-label="Chat with Ankara Store via WhatsApp">
+    <span aria-hidden="true">💬</span>
+    WhatsApp
+  </a>
+
+  <!-- Navigation -->
+  <header class="texture" aria-label="Site header">
+    <nav>
+      <div class="brand" aria-label="Brand">
+        <span class="logo" aria-label="Logo"></span>
+        <span>Ankara Store</span>
+      </div>
+      <div class="nav-links" role="navigation">
+        <a href="#storefront">Storefront</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#about">About</a>
+      </div>
+      <button class="mobile-menu" aria-label="Open menu">Menu</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="storefront" aria-label="Hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="badge" aria-label="Region note"> Africa-inspired luxury bakery </div>
+        <h1>Ankara Store: Luxury Cakes Crafted with Heritage and Craft</h1>
+        <p>Premium confections that fuse African cultural motifs with world-class pastry artistry. Meticulously sourced ingredients, warm ambient lighting, and glass cake displays showcase artistry that is both timeless and modern.</p>
+        <div style="margin-top:14px; display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+          <a class="cta primary" href="https://wa.me/15551234567?text=I%27m%20interested%20in%20Ankara%20Store%20custom%20cakes" aria-label="Order Now via WhatsApp">Order Now</a>
+          <a class="cta" href="#gallery" aria-label="View gallery">View Gallery</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-label="Storefront visual">
+        <img src="https://im.runware.ai/image/ws/2/ii/b181ff7d-9c35-4624-85bf-2694962b63c9.jpg" alt="Luxurious African-inspired bakery storefront interior with warm lighting and glass cake displays" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Storefront Visual / Highlights -->
+  <section id="about" aria-label="About Ankara Store">
+    <div class="section-title">A STORE FOR CULTURE-INSPIRED LUXURY CAKES</div>
+    <p class="section-sub">Ankara Store blends rich African aesthetics with the precision of premium pastry artistry. Ankara-pattern wall art, elegant packaging, and refined staff apparel harmonize with a clean, modern bakery layout to deliver an elevated, globally competitive experience.</p>
+    <div class="store-visual" style="max-width:1200px;margin:0 auto;padding:0 20px; display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div class="panel" aria-label="Storefront detail 1" style="display:flex; flex-direction:column;">
+        <img src="https://im.runware.ai/image/ws/2/ii/adbe2c23-bfc2-4c86-b7d1-ee86b8115169.jpg" alt="Wedding cake display with elegant tiers in a premium glass case" />
+        <div style="padding:12px 14px;">Wedding cakes with tasteful Ankara accents and premium finishes.</div>
+      </div>
+      <div class="panel" aria-label="Storefront detail 2" style="display:flex; flex-direction:column;">
+        <img src="https://im.runware.ai/image/ws/2/ii/062fbc29-e775-40d1-86a1-2a11441dbbc9.jpg" alt="African-inspired design cake featuring geometric Ankara patterns" />
+        <div style="padding:12px 14px;">African-inspired designs on centerpiece cakes and packaging.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" aria-label="Cake gallery">
+    <h2 class="section-title">Gallery: Signature Cakes & Collections</h2>
+    <p class="section-sub">A curated gallery spanning Wedding, Birthday, Chocolate, Red Velvet, Kids theme, African-inspired designs, Cupcakes & Minis, Fruit & Cream, and Custom Messages.</p>
+    <div class="gallery" style="max-width:1200px;margin:0 auto;padding:0 20px;">
+      <!-- Wedding Cake -->
+      <article class="card" aria-label="Wedding cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/f2fb2854-24de-4f26-9984-915d1faf11c9.jpg" alt="Elegant wedding cake with white fondant and gold accents"/>
+        <div class="card-body">
+          <div class="cat">Wedding cakes</div>
+          <div class="chip">Timeless | Elegant</div>
+          <div class="order-row" aria-label="Wedding cake actions">
+            <span class="ghost">From $899</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27m%20interested%20in%20a%20Wedding%20cake%20order" aria-label="Inquire about wedding cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- Birthday -->
+      <article class="card" aria-label="Birthday cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/adbe2c23-bfc2-4c86-b7d1-ee86b8115169.jpg" alt="Birthday cake with modern design and vibrant colors"/>
+        <div class="card-body">
+          <div class="cat">Birthday cakes</div>
+          <div class="chip">Celebratory</div>
+          <div class="order-row">
+            <span class="ghost">From $79</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27d%20like%20a%20Birthday%20cake%20quote" aria-label="Inquire about birthday cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- Chocolate -->
+      <article class="card" aria-label="Chocolate cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/8cea7640-688f-4b00-b6cc-2dd75d7db03a.jpg" alt="Luxurious chocolate cake with glossy ganache and gold leaf"/>
+        <div class="card-body">
+          <div class="cat">Chocolate cakes</div>
+          <div class="chip">Decadent</div>
+          <div class="order-row">
+            <span class="ghost">From $120</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27m%20interested%20in%20a%20Chocolate%20cake" aria-label="Inquire about chocolate cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- Red velvet -->
+      <article class="card" aria-label="Red velvet cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/4b374733-7517-4dc3-9635-1806f61dc0db.jpg" alt="Red velvet cake with cream cheese frosting"/>
+        <div class="card-body">
+          <div class="cat">Red velvet</div>
+          <div class="chip">Classic with a modern twist</div>
+          <div class="order-row">
+            <span class="ghost">From $90</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27d%20like%20a%20Red%20Velvet%20cake" aria-label="Inquire about red velvet cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- Kids theme -->
+      <article class="card" aria-label="Kids themed cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/ff027714-1458-4259-9f00-877dbcf31edc.jpg" alt="Kids themed cake with premium finish and playful design"/>
+        <div class="card-body">
+          <div class="cat">Kids themed</div>
+          <div class="chip">Playful yet premium</div>
+          <div class="order-row">
+            <span class="ghost">From $110</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27m%20in%20for%20a%20Kids%20cake" aria-label="Inquire about kids cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- African-inspired design -->
+      <article class="card" aria-label="African-inspired design cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/062fbc29-e775-40d1-86a1-2a11441dbbc9.jpg" alt="African-inspired cake with Ankara geometric patterns"/>
+        <div class="card-body">
+          <div class="cat">African-inspired</div>
+          <div class="chip">Geometric elegance</div>
+          <div class="order-row">
+            <span class="ghost">From $130</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27m%20interested%20in%20an%20African-inspired%20cake" aria-label="Inquire about African-inspired cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- Cupcakes / Minis -->
+      <article class="card" aria-label="Cupcakes collection">
+        <img src="https://im.runware.ai/image/ws/2/ii/d031926f-27e8-4efd-bdc2-6396ccb35cbc.jpg" alt="Cupcakes and mini cake collection with premium wrappers"/>
+        <div class="card-body">
+          <div class="cat">Cupcakes & Minis</div>
+          <div class="chip">Elegant bite-sized options</div>
+          <div class="order-row">
+            <span class="ghost">From $48</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27m%20interested%20in%20cupcakes" aria-label="Inquire about cupcakes">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- Fruit & Cream -->
+      <article class="card" aria-label="Fruit and cream cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/84c8d668-3161-47b5-b785-8f02eaa14da7.jpg" alt="Fruit and cream cake with fresh berries"/>
+        <div class="card-body">
+          <div class="cat">Fruit & Cream</div>
+          <div class="chip">Fresh & bright</div>
+          <div class="order-row">
+            <span class="ghost">From $88</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27m%20interested%20in%20Fruit%20cake" aria-label="Inquire about fruit cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+      <!-- Custom message -->
+      <article class="card" aria-label="Custom message cake">
+        <img src="https://im.runware.ai/image/ws/2/ii/c80dbe3b-09a3-4dd1-8496-0488f78eb8ea.jpg" alt="Custom message cake with elegant typography"/>
+        <div class="card-body">
+          <div class="cat">Custom message</div>
+          <div class="chip">Typography & design focus</div>
+          <div class="order-row">
+            <span class="ghost">From $140</span>
+            <a class="cta" href="https://wa.me/15551234567?text=I%27m%20interested%20in%20a%20custom%20message%20cake" aria-label="Inquire about custom message cake">Inquire</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" aria-label="Customer reviews">
+    <h2 class="section-title">Customer Reviews</h2>
+    <p class="section-sub">5-star testimonials from a diverse, global clientele, reflecting quality, creativity, reliability, and premium taste.</p>
+    <div class="reviews" style="padding:0 20px 40px; max-width:1200px; margin:0 auto;">
+      <!-- Review 1 -->
+      <article class="review">
+        <div class="avatar" style="background:#2b6;" aria-label="Amina profile">A</div>
+        <div class="r-content">
+          <div class="r-name">Amina Okafor</div>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <div class="feedback">Exquisite artistry and flawless execution. The Ankara-inspired floral motifs were subtle yet striking in our wedding cake. Highly recommended for luxury events.</div>
+        </div>
+      </article>
+      <!-- Review 2 -->
+      <article class="review">
+        <div class="avatar" style="background:#a44;" aria-label="Kwame profile">K</div>
+        <div class="r-content">
+          <div class="r-name">Kwame Ndlovu</div>
+          <div class="stars">★★★★★</div>
+          <div class="feedback">Premium ingredients and detailed craftsmanship. The team accommodated a complex order with grace and delivered on time.</div>
+        </div>
+      </article>
+      <!-- Review 3 -->
+      <article class="review">
+        <div class="avatar" style="background:#29a;" aria-label="Fatima profile">F</div>
+        <div class="r-content">
+          <div class="r-name">Fatima Bello</div>
+          <div class="stars">★★★★★</div>
+          <div class="feedback">The chocolate cake was decadent yet light, with a refined finish. Packaging was elegant and perfect for gifting.</div>
+        </div>
+      </article>
+      <!-- Review 4 -->
+      <article class="review">
+        <div class="avatar" style="background:#d76;" aria-label="Daniel profile">D</div>
+        <div class="r-content">
+          <div class="r-name">Daniel Okoye</div>
+          <div class="stars">★★★★★</div>
+          <div class="feedback">Delivery was prompt and the cake looked even better in person. Superb for corporate events with a heritage touch.</div>
+        </div>
+      </article>
+      <!-- Review 5 -->
+      <article class="review">
+        <div class="avatar" style="background:#f36;" aria-label="Zubaida profile">Z</div>
+        <div class="r-content">
+          <div class="r-name">Zubaida Njeri</div>
+          <div class="stars">★★★★★</div>
+          <div class="feedback">Beautifully crafted dessert experience. The team captured our brief with tasteful geometry and warm aesthetic.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" aria-label="Frequently asked questions">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Clear guidance on custom orders, delivery, storage, payments, dietary options, and bulk events.</p>
+    <div class="faq" style="padding:0 20px 40px;">
+      <details>
+        <summary>How does the custom cake ordering process work?</summary>
+        <p style="margin:8px 0 0; color:var(--muted);">Start with a consultation, share your theme, flavors, and budget. We provide mood boards, scale the design, finalize the quote, and schedule production and delivery. A 50% deposit secures the date, with the balance due on delivery.</p>
+      </details>
+      <details>
+        <summary>Do you offer delivery coverage and what are the timings?</summary>
+        <p style="margin:8px 0 0; color:var(--muted);">Nationwide delivery across major cities with scheduled delivery windows. Time slots are aligned to ensure peak freshness and safe handoff at your venue or doorstep. Expedited options available for last-minute events.</p>
+      </details>
+      <details>
+        <summary>What is the shelf life and proper storage for cakes?</summary>
+        <p style="margin:8px 0 0; color:var(--muted);">Most cakes are best enjoyed within 3–5 days when stored in a cool, dry place. Refrigeration extends freshness for up to 5–7 days depending on the cake type. We'll provide exact storage guidance with your order.</p>
+      </details>
+      <details>
+        <summary>What payment options are accepted?</summary>
+        <p style="margin:8px 0 0; color:var(--muted);">We accept major credit cards, bank transfers, and secure online payments. If you prefer, we can arrange a phone payment link during the order process.</p>
+      </details>
+      <details>
+        <summary>Do you offer dietary options (sugar-free, eggless, vegan, etc.)?</summary>
+        <p style="margin:8px 0 0; color:var(--muted);">Yes. We offer a range of dietary accommodations including sugar-free, eggless, dairy-free, and vegan options. Availability varies by recipe; please discuss during initial consultation for feasibility and lead times.</p>
+      </details>
+      <details>
+        <summary>Can I place bulk orders for events or corporate requests?</summary>
+        <p style="margin:8px 0 0; color:var(--muted);">Absolutely. We handle events from intimate gatherings to large corporate celebrations. Custom menus, branding on packaging, and delivery coordination are available. Contact us with event details for a tailored proposal.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer aria-label="Site footer">
+    <div class="footer-inner">
+      <div class="footer-copy">made with ❤️ by adorrable.dev</div>
+      <div class="footer-links">
+        <a href="#storefront">Storefront</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://wa.me/15551234567?text=Inquiry%20from%20 Ankara%20Store" aria-label="Footer WhatsApp contact">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Optional: small helper JS for accessibility / minor interactions -->
+  <script>
+    // Simple nav toggle for small screens (not a full menu to keep vanilla approach clean)
+    const mobileBtn = document.querySelector('.mobile-menu');
+    const navLinks = document.querySelector('.nav-links');
+    if(mobileBtn){
+      mobileBtn.addEventListener('click', ()=>{
+        const isHidden = window.getComputedStyle(navLinks).display === 'none';
+        navLinks.style.display = isHidden ? 'flex' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
